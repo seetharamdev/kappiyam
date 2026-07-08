@@ -96,3 +96,28 @@ summary{
 .video-item{
     display:inline-block;
 }
+
+.introduction{
+    margin:10px 0 15px;
+    padding:10px;
+    background:#fff8e8;
+    border:1px solid #d6c49d;
+    border-radius:4px;
+    -webkit-border-radius:4px;
+    -moz-border-radius:4px;
+    -ms-border-radius:4px;
+    -o-border-radius:4px;
+}
+
+.introduction h4{
+    text-align:center;
+    color:#7a3e00;
+    margin-bottom:5px;
+}
+
+.introduction p{
+    text-align:justify;
+    line-height:1.8;
+    font-size:15px;
+     white-space: pre-line;
+}

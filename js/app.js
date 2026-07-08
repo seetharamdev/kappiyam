@@ -3,6 +3,7 @@ fetch("js/tholkappiyam.json")
     .then(data => {
 
         const verses = data.Tolkappiyam.Verse;
+        const intro  = data.Tolkappiyam.Introduction;
 
         const grouped = {};
 
@@ -21,13 +22,40 @@ fetch("js/tholkappiyam.json")
 
         });
 
-        createAccordion(grouped);
+        createAccordion(grouped,intro);
 
     });
 
-function createAccordion(data) {
+function createAccordion(data,intro) {
 
     const container = document.getElementById("accordion");
+
+   // Introduction accordion
+if (intro) {
+
+    const introDetails = document.createElement("details");
+    introDetails.open = true;
+
+    const introSummary = document.createElement("summary");
+    introSummary.textContent = intro.Title;
+
+    introDetails.appendChild(introSummary);
+
+    intro.Description.split("\n").forEach(line => {
+
+        if (line.trim() === "") return;
+
+        const div = document.createElement("div");
+        div.className = "original";
+        div.textContent = line;
+
+        introDetails.appendChild(div);
+
+    });
+
+    container.appendChild(introDetails);
+}
+
 
     const chapterVideos = {
         "நூன்மரபு": "QPYHX-vgKLM",
